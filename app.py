@@ -1,4 +1,4 @@
-
+import os
 import mysql.connector
 from flask import Flask, jsonify, request
 
@@ -13,7 +13,7 @@ def get_db_connection():
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="*******",
+        password=os.getenv("DB_PASSWORD"),
         database="support_api"
     )
     return connection
